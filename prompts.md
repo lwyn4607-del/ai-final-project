@@ -160,21 +160,34 @@ Please guide me step by step to refactor my main.py file. Extract the repeated a
 
 ## 5. feat — 기능 더하기
 
-- **고른 선택지**: ① 기간 비교 / ② 이상치 걸러내기 / ③ 찾기 기능 / ④ 결과 내보내기 / ⑤ 그래프 한 장 / ⑥ 간단한 화면 ← 고른 것만 남기세요
+- **고른 선택지**:  ③ 찾기 기능 
 - **커밋 구간**: feat
-- **무엇이 막혀서**:
+- **무엇이 막혀서**:기존 프로그램에는 원하는 수면 기록을 검색하는 기능이 없었습니다.
 
 **보낸 프롬프트**
 
 ```text
-여기에 실제로 보낸 글을 그대로 붙여 넣으세요
+I want to add a search feature to my sleep record analysis project.
+
+Please guide me step by step to add a search function that allows users to search sleep records by category, such as 밤잠 and 낮잠.
+
+Requirements:
+
+1.Let the user enter a category to search.
+2.Display all matching records, including date, category, and value.
+3.Show a clear message when no matching records are found.
+4.Do not break the existing analysis functionality.
+5.Explain which file and exact lines I need to modify.
+6.Add pytest tests for the new feature
+
+
 ```
 
-- **받은 답**:
-- **그대로 썼나**: 그대로 썼다 / 고쳐서 썼다 / 안 썼다
-- **내가 바꾼 것**:
-- **왜 바꿨나**:
-- **확인한 방법**:
+- **받은 답**:찾기() 함수를 추가하고 입력한 분류와 일치하는 수면 기록을 검색하도록 구현했습니다.
+- **그대로 썼나**: 고쳐서 썼다 
+- **내가 바꾼 것**:main.py에 찾기() 함수를 추가하고 main()에서 검색어를 입력받도록 수정했습니다. test_project.py에 검색 기능 테스트 2개를 추가했습니다.
+- **왜 바꿨나**:사용자가 원하는 수면 기록을 쉽게 찾을 수 있도록 하기 위해서입니다.
+- **확인한 방법**:python -m pytest -v를 실행하여 기존 테스트 7개와 검색 기능 테스트 2개, 총 9 passed를 확인했습니다. 실제로 밤잠 검색과 검색 결과가 없는 경우도 실행하여 확인했습니다.
 
 <!-- 더 있으면 위 칸을 복사해 6, 7 … 로 이어서 적으세요 -->
 
