@@ -131,30 +131,30 @@ def 정제(행들):
 여기에 실제로 보낸 글을 그대로 붙여 넣으세요
 ```
 
-- **받은 답**:
-- **그대로 썼나**: 그대로 썼다 / 고쳐서 썼다 / 안 썼다
-- **내가 바꾼 것**:
-- **왜 바꿨나**:
-- **확인한 방법**:
+- **받은 답**:수면시간 변환 함수에 대한 테스트를 추가하는 방법을 안내받았습니다.
+- **그대로 썼나**: 고쳐서 썼다 
+- **내가 바꾼 것**:시간변환 함수를 사용하여 자정을 넘는 수면시간을 테스트하도록 코드를 추가했습니다.
+- **왜 바꿨나**:밤 11시 30분부터 다음 날 오전 5시 30분까지의 수면시간이 6시간으로 정확하게 계산되는지 확인하기 위해서입니다.
+- **확인한 방법**:python -m pytest -v 명령어로 테스트를 실행했고, 7 passed 결과를 확인했습니다.
 
 ---
 
 ## 4. refactor — 구조 정리
 
 - **커밋 구간**: refactor
-- **무엇이 막혀서**:
+- **무엇이 막혀서**: 분석하고_출력하기() 함수에 반복되는 집계 및 출력 코드가 있어 코드의 중복을 줄일 필요가 있었습니다.
 
 **보낸 프롬프트**
 
 ```text
-여기에 실제로 보낸 글을 그대로 붙여 넣으세요
+Please guide me step by step to refactor my main.py file. Extract the repeated aggregation and printing logic into two functions, 묶기() and 표_찍기(), and update 분석하고_출력하기(). Make sure the program output remains exactly the same. Explain each change and how to verify it using before.txt, after.txt, and diff.
 ```
 
-- **받은 답**:
-- **그대로 썼나**: 그대로 썼다 / 고쳐서 썼다 / 안 썼다
-- **내가 바꾼 것**:
-- **왜 바꿨나**:
-- **확인한 방법**: (★ `diff before.txt after.txt` 가 깨끗했는지도 적으세요)
+- **받은 답**:반복되는 집계 및 출력 코드를 묶기()와 표_찍기() 함수로 분리하는 방법을 안내받았습니다.
+- **그대로 썼나**:고쳐서 썼다
+- **내가 바꾼 것**:  묶기(), 표_찍기() 함수를 추가하고 분석하고_출력하기() 함수의 반복 코드를 정리했습니다.
+- **왜 바꿨나**: 코드 중복을 줄이고 가독성과 유지보수성을 높이기 위해서입니다.
+- **확인한 방법**: (★ `diff before.txt after.txt` 가 깨끗했는지도 적으세요) python -m pytest -v로 테스트를 실행하여 7 passed를 확인했습니다. before.txt와 after.txt를 fc.exe 명령어로 비교했습니다.
 
 ---
 
