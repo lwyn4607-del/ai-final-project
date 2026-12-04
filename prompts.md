@@ -157,39 +157,28 @@ Please guide me step by step to refactor my main.py file. Extract the repeated a
 - **확인한 방법**: (★ `diff before.txt after.txt` 가 깨끗했는지도 적으세요) python -m pytest -v로 테스트를 실행하여 7 passed를 확인했습니다. before.txt와 after.txt를 fc.exe 명령어로 비교했습니다.
 
 ---
-
 ## 5. feat — 기능 더하기
 
-- **고른 선택지**:  ③ 찾기 기능 
+- **고른 선택지**: ④ 결과 내보내기
 - **커밋 구간**: feat
-- **무엇이 막혀서**:기존 프로그램에는 원하는 수면 기록을 검색하는 기능이 없었습니다.
+- **무엇이 막혀서**: 분석 결과를 화면에서만 확인할 수 있어서 Excel에서 확인할 수 있는 CSV 파일로 저장하는 기능이 필요했습니다.
 
 **보낸 프롬프트**
 
 ```text
-I want to add a search feature to my sleep record analysis project.
-
-Please guide me step by step to add a search function that allows users to search sleep records by category, such as 밤잠 and 낮잠.
-
-Requirements:
-
-1.Let the user enter a category to search.
-2.Display all matching records, including date, category, and value.
-3.Show a clear message when no matching records are found.
-4.Do not break the existing analysis functionality.
-5.Explain which file and exact lines I need to modify.
-6.Add pytest tests for the new feature
-
-
+ChatGPT와 단계별로 상의하여 수면 기록 분석 프로그램에 결과 내보내기 기능을 추가했습니다.
+분류별 합계를 CSV 파일로 저장하고 Excel에서 한글이 깨지지 않도록 해 주세요.
+기존 분석 기능과 테스트는 유지해 주세요.
 ```
 
-- **받은 답**:찾기() 함수를 추가하고 입력한 분류와 일치하는 수면 기록을 검색하도록 구현했습니다.
-- **그대로 썼나**: 고쳐서 썼다 
-- **내가 바꾼 것**:main.py에 찾기() 함수를 추가하고 main()에서 검색어를 입력받도록 수정했습니다. test_project.py에 검색 기능 테스트 2개를 추가했습니다.
-- **왜 바꿨나**:사용자가 원하는 수면 기록을 쉽게 찾을 수 있도록 하기 위해서입니다.
-- **확인한 방법**:python -m pytest -v를 실행하여 기존 테스트 7개와 검색 기능 테스트 2개, 총 9 passed를 확인했습니다. 실제로 밤잠 검색과 검색 결과가 없는 경우도 실행하여 확인했습니다.
+- **받은 답**: 내보내기() 함수를 추가하여 분류별 합계를 결과.csv 파일로 저장하는 방법을 안내받았습니다.
+- **그대로 썼나**: 고쳐서 썼다
+- **내가 바꾼 것**: main.py에 내보내기() 함수를 추가하고, 분석하고_출력하기() 함수의 마지막에 내보내기(합계)를 호출하도록 수정했습니다.
+- **왜 바꿨나**: 분석 결과를 Excel에서 쉽게 확인할 수 있도록 CSV 파일로 저장하기 위해서입니다.
+- **확인한 방법**: python main.py를 실행하여 결과.csv 파일이 생성되는 것을 확인했습니다. 파일에 분류와 합계가 정확하게 저장되었고, python -m pytest -v를 실행하여 9 passed를 확인했습니다.
+- **커밋**: cf2834e — feat: export category totals to CSV
 
-<!-- 더 있으면 위 칸을 복사해 6, 7 … 로 이어서 적으세요 -->
+
 
 ---
 
